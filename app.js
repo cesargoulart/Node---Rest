@@ -22,11 +22,9 @@ app.get('/', (req, res) => {
     res.send ('We are on home')
 })
 
-mongoose.connect(
-    process.env.DB_CONNECTION, 
-    { useNewUrlParser: true, useUnifiedTopology: true },
-    () => console.log('conectado')
-);
+mongoose.connect(process.env.DB_CONNECTION)
+    .then(() => console.log('conectado'))
+    .catch(err => console.error('Erro ao ligar ao MongoDB:', err.message));
 
 //
 
