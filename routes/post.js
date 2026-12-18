@@ -38,7 +38,7 @@ router.post('/', async (req,res) => {
 //POSTO ESPECIFICO
 router.get('/:postId', async (req, res) => {
     try{
-    Post.findById(req.params.postId);
+    const post = await Post.findById(req.params.postId);
     res.json(post);
 }catch(err){
     res.json({ message: err });
