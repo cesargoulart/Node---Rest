@@ -38,7 +38,7 @@ router.post('/', async (req,res) => {
 //POSTO ESPECIFICO
 router.get('/:postId', async (req, res) => {
     try{
-    Post.findById(req.params.postId);
+    const post = await Post.findById(req.params.postId);
     res.json(post);
 }catch(err){
     res.json({ message: err });
@@ -52,7 +52,7 @@ router.get('/:postId', async (req, res) => {
 //Delete Post
 router.delete('/:postId', async (req,res) => {
     try {
-        const removedPost = await Post.remove({_id: req.params.postId});
+        const removedPost = await Post.deleteOne({_id: req.params.postId});
         res.json(removedPost);
         
     } catch (err) {
